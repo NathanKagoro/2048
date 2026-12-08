@@ -22,12 +22,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: coursework-classic
+          path: coursework
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm test
       # Publish only what the page needs.
       - run: mkdir _site && cp index.html engine.js ui.js .nojekyll _site/
+      # The original coursework site, at /classic/ (without the video and editor files).
+      - run: |
+          mkdir _site/classic
+          cd coursework
+          cp -r index.html difficulty entry game leaderboard login signup shared ../_site/classic/
+          rm -f "../_site/classic/shared/Web devs Coursework vid.mp4" "../_site/classic/game/2048 game logic-Nathans-laptop.js"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -28,3 +28,5 @@ Keep script paths in `index.html` relative, so the page works both at `nathankag
 ## History
 
 The original coursework version (multi-page site with login, sign-up and a leaderboard) is preserved on the [`coursework-original`](https://github.com/NathanKagoro/2048/tree/coursework-original) branch.
+
+A playable copy is hosted at [nathankagoro.github.io/2048/classic](https://nathankagoro.github.io/2048/classic/). It is built from the [`coursework-classic`](https://github.com/NathanKagoro/2048/tree/coursework-classic) branch, which adds a guest sign-in by default and a few leaderboard fixes. The Pages workflow copies that branch into `/classic/` on every push to `main`; after changing `coursework-classic`, run the workflow from the Actions tab to republish.
