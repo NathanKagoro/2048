@@ -1,4 +1,14 @@
 username = sessionStorage.getItem("loggedInUser") || "Guest";
+// A first-time visitor has no leaderboard yet, so start them with the sample one.
+if (!localStorage.getItem("Highscores")) {
+    localStorage.setItem("Highscores", JSON.stringify({
+        first_name: "Lee", first_points: 32,
+        second_name: "Mark", second_points: 16,
+        third_name: "Derick", third_points: 8,
+        fourth_name: "Quan", fourth_points: 4,
+        fifth_name: "Johnny", fifth_points: 2
+    }));
+}
 highscores = JSON.parse(localStorage.getItem("Highscores"));
 console.log(highscores)
 console.log("open")
@@ -206,22 +216,8 @@ function isopen(){
 
 function update_highscores(num){
 
-    highscores_new = {
-        "first_name": '',
-        "first_points": '',
-
-        "second_name": '',
-        "second_points": '',
-
-        "third_name": '',
-        "third_points": '',
-
-        "fourth_name": '',
-        "fourth_points": '',
-
-        "fifth_name": '',
-        "fifth_points": ''
-    }
+    // Start from the current table so places above the new score are kept.
+    highscores_new = Object.assign({}, highscores);
 
     function first(){
         highscores_new.fifth_name = highscores.fourth_name;
@@ -312,7 +308,7 @@ function update_highscores(num){
         return;
     }
 
-    else if(num > highscores.seconod_points){
+    else if(num > highscores.second_points){
         second();
     }
     

@@ -1,4 +1,8 @@
-highscores = JSON.parse(localStorage.Highscores);
+highscores = JSON.parse(localStorage.getItem("Highscores"));
+if (!highscores) {
+    // No games played yet: keep the sample names in the table and save them.
+    highscores = {};
+}
 
 first_name = document.getElementById("first_name");
 first_points = document.getElementById("first_points");
@@ -53,7 +57,11 @@ function display_leaderboard(){
     fifth_name.textContent = highscores.fifth_name;
     fifth_points.textContent = highscores.fifth_points;
 }
-display_leaderboard()
+if (Object.keys(highscores).length) {
+    display_leaderboard();
+} else {
+    intialize_leaderboard();
+}
 
 
 

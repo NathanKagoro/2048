@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>2048 (coursework version)</title>
+  <script>
+    // Play as a guest by default. "Change accounts" in settings still opens the login page.
+    if (!sessionStorage.loggedInUser) sessionStorage.loggedInUser = "Guest";
+    location.replace("difficulty/2048%20difficulty.html");
+  </script>
+</head>
+<body>
+  <p><a href="difficulty/2048%20difficulty.html">Play 2048</a></p>
+</body>
+</html>
